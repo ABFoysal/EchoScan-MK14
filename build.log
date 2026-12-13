@@ -16,47 +16,9 @@ Dependency Graph
 |-- Servo @ 1.2.2
 Building in release mode
 Compiling .pio\build\uno\src\main.cpp.o
-Compiling .pio\build\uno\libd0f\Servo\avr\Servo.cpp.o
-Compiling .pio\build\uno\libd0f\Servo\mbed\Servo.cpp.o
-Compiling .pio\build\uno\libd0f\Servo\megaavr\Servo.cpp.o
-Compiling .pio\build\uno\libd0f\Servo\nrf52\Servo.cpp.o
-Compiling .pio\build\uno\libd0f\Servo\renesas\Servo.cpp.o
-Compiling .pio\build\uno\libd0f\Servo\sam\Servo.cpp.o
-Compiling .pio\build\uno\libd0f\Servo\samd\Servo.cpp.o
-Compiling .pio\build\uno\libd0f\Servo\stm32f4\Servo.cpp.o
-Compiling .pio\build\uno\libd0f\Servo\xmc\Servo.cpp.o
-Archiving .pio\build\uno\libFrameworkArduinoVariant.a
-Compiling .pio\build\uno\FrameworkArduino\CDC.cpp.o
-Compiling .pio\build\uno\FrameworkArduino\HardwareSerial.cpp.o
-Compiling .pio\build\uno\FrameworkArduino\HardwareSerial0.cpp.o
-Archiving .pio\build\uno\libd0f\libServo.a
-Compiling .pio\build\uno\FrameworkArduino\HardwareSerial1.cpp.o
-Compiling .pio\build\uno\FrameworkArduino\HardwareSerial2.cpp.o
-Compiling .pio\build\uno\FrameworkArduino\HardwareSerial3.cpp.o
-Compiling .pio\build\uno\FrameworkArduino\IPAddress.cpp.o
-Compiling .pio\build\uno\FrameworkArduino\PluggableUSB.cpp.o
-Compiling .pio\build\uno\FrameworkArduino\Print.cpp.o
-Compiling .pio\build\uno\FrameworkArduino\Stream.cpp.o
-Compiling .pio\build\uno\FrameworkArduino\Tone.cpp.o
-Compiling .pio\build\uno\FrameworkArduino\USBCore.cpp.o
-Compiling .pio\build\uno\FrameworkArduino\WInterrupts.c.o
-Compiling .pio\build\uno\FrameworkArduino\WMath.cpp.o
-Compiling .pio\build\uno\FrameworkArduino\WString.cpp.o
-Compiling .pio\build\uno\FrameworkArduino\abi.cpp.o
-Compiling .pio\build\uno\FrameworkArduino\hooks.c.o
-Compiling .pio\build\uno\FrameworkArduino\main.cpp.o
-Compiling .pio\build\uno\FrameworkArduino\new.cpp.o
-Compiling .pio\build\uno\FrameworkArduino\wiring.c.o
-Compiling .pio\build\uno\FrameworkArduino\wiring_analog.c.o
-Compiling .pio\build\uno\FrameworkArduino\wiring_digital.c.o
-Compiling .pio\build\uno\FrameworkArduino\wiring_pulse.S.o
-Compiling .pio\build\uno\FrameworkArduino\wiring_pulse.c.o
-Compiling .pio\build\uno\FrameworkArduino\wiring_shift.c.o
-Archiving .pio\build\uno\libFrameworkArduino.a
 Linking .pio\build\uno\firmware.elf
 Checking size .pio\build\uno\firmware.elf
 Advanced Memory Usage is available via "PlatformIO Home > Project Inspect"
 RAM:   [=         ]  12.3% (used 251 bytes from 2048 bytes)
-Flash: [==        ]  16.8% (used 5430 bytes from 32256 bytes)
-Building .pio\build\uno\firmware.hex
-========================= [SUCCESS] Took 8.53 seconds =========================
+Flash: [==        ]  16.8% (used 5432 bytes from 32256 bytes)
+========================= [SUCCESS] Took 1.48 seconds =========================

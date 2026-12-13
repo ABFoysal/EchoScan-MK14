@@ -1,6 +1,6 @@
 """Run with COM port or --demo for synthetic replay."""
 import sys, math, functools, operator
-from collections import deque
+
 import matplotlib.pyplot as plt
 
 def decode(line):
@@ -12,6 +12,21 @@ def decode(line):
     if version!=b'E1' or not (0<=s<=65535 and 0<=t<2**32 and 15<=a<=165 and a%3==0 and (d==0 or 20<=d<=4000)):
         raise ValueError('frame')
     return s,t,a,d
+
+class Scan:
+    """Keep exactly one observation per angle until the next visit."""
+    def __init__(self):
+        self.ranges={}
+        self.previous=None
+
+    def accept(self,seq,ms,angle,distance):
+        if self.previous is not None:
+            last,stamp=self.previous
+            if (seq-last)%65536!=1 or (ms-stamp)%2**32>1000:
+                self.ranges.clear()
+        self.previous=seq,ms
+        if distance:self.ranges[angle]=distance
+        else:self.ranges.pop(angle,None)
 
 def demo():
     for i,a in enumerate(range(15,166,3)):
@@ -37,7 +52,7 @@ def run(port):
     ax.grid(color='#538193')
     dots,=ax.plot([],[],'o',color='#46edc4',ms=5)
     beam,=ax.plot([],[],color='#ffac51')
-    points=deque(maxlen=51)
+    view=Scan()
     for line in lines:
         if not plt.fignum_exists(fig.number): break
         try: s,t,a,d=decode(line)
@@ -45,8 +60,9 @@ def run(port):
             if simulated: raise
             plt.pause(.01)
             continue
-        points.append((math.radians(a),d/1000 if d else float('nan')))
-        dots.set_data(*zip(*points))
+        view.accept(s,t,a,d)
+        dots.set_data([math.radians(x) for x in view.ranges],
+                      [v/1000 for v in view.ranges.values()])
         beam.set_data([math.radians(a)]*2,[0,4])
         ax.set_title('EchoScan-MK14  /  '+('Synthetic sweep' if simulated else port)+f'   /   #{s}   /   metres')
         if not simulated: plt.pause(.01)
