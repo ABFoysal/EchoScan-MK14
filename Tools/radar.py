@@ -66,6 +66,6 @@ def run(port):
         beam.set_data([math.radians(a)]*2,[0,4])
         ax.set_title('EchoScan-MK14  /  '+('Synthetic sweep' if simulated else port)+f'   /   #{s}   /   metres')
         if not simulated: plt.pause(.01)
-    if simulated: fig.savefig('demo.png',dpi=150)
+    if simulated: fig.savefig('Results/demo.png',dpi=150)
     else: stream.close()
 if __name__=='__main__': run(sys.argv[1])

@@ -1,4 +1,4 @@
-#include "../src/scan.h"
+#include "../Firmware/src/scan.h"
 #include <assert.h>
 #include <stdio.h>
 int main(){

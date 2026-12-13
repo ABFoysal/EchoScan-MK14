@@ -1,5 +1,5 @@
 import unittest
-from radar import Scan,decode,demo
+from Tools.radar import Scan,decode,demo
 
 class RadarTests(unittest.TestCase):
     def test_frames(self):
