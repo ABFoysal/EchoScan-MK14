@@ -1,4 +1,20 @@
 # EchoScan-MK14
+
+**Ultrasonic radar scanner**
+
+Arduino Uno, HC-SR04 and servo scanning with Python visualization.
+
+![Project output](demo.png)
+
+Synthetic display; AVR build passed. Hardware accuracy unmeasured.
+
+## Project files
+
+[Firmware](src/) · [Circuit](schematic.svg) · [Viewer](radar.py) · [Build log](build.log)
+
+<details>
+<summary>Technical notes and reproduction instructions</summary>
+
 Abul Bashar Foysal · Ultrasonic polar scanner · Reconstructed design
 
 ![Synthetic data](demo.png)
@@ -27,3 +43,5 @@ Each angle has one current observation. A zero echo clears that bearing, and a s
 ## Source checks
 
 Install Python 3.12 or later and a host GCC toolchain or Zig 0.14.1. Install dependencies with `python -m pip install -r requirements.txt`. Run `python verify.py` in this directory. The [GitHub workflow](.github/workflows/checks.yml) runs the same host checks. Hardware verification is separate.
+
+</details>
