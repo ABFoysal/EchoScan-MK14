@@ -1,44 +1,42 @@
 # EchoScan-MK14 · Ultrasonic sweep scanner
 
-A servo turns one ultrasonic transducer through a 150° arc. A Python viewer plots the latest valid return at each bearing.
+A servo sweeps a transducer through 150°. A polar display shows the most recent valid distance at each bearing.
 
-## Hardware and software
+**Arduino Uno · HC-SR04 · Python**
 
-Arduino Uno, HC-SR04, servo, PlatformIO, Python, Matplotlib and pyserial.
+![Synthetic replay of the viewer. Empty bearings represent missing echoes.](Results/demo.png)
 
-## Working principle
-
-The Uno converts round-trip time to distance using 343 m/s. Each 3° step uses the median of three valid echoes. A missing return clears that bearing.
-
-## System design
-
-D4 triggers the sensor, D2 reads the echo and D9 drives the servo signal. Use separate positive supplies for USB and servo power with a shared ground. See [wiring and test procedure](Hardware/commissioning.md).
+*Synthetic replay of the viewer. Empty bearings represent missing echoes.*
 
 ## Results
 
-The synthetic replay shows how the viewer handles missing returns. A sequence gap clears stale bearings. A 3° step corresponds to about 52 mm between adjacent bearings at 1 m.
+Host tests exercise forward and reverse sweeps, median filtering and invalid returns. A missing echo clears its bearing. A sequence gap clears the stale sweep instead of combining unrelated scans.
 
-![Synthetic ultrasonic sweep in the Python viewer](Results/demo.png)
+![D4 triggers a pulse, D2 reads its duration and D9 commands the servo.](Hardware/schematic.svg)
 
-## Project files
+*D4 triggers a pulse, D2 reads its duration and D9 commands the servo.*
+
+## Key specifications
+
+| Parameter | Design basis |
+|---|---|
+| Travel | 15° to 165° in 3° steps |
+| Range gate | 20–4,000 mm, 25 ms timeout |
+| Servo supply | Separate regulated 5 V, shared ground |
+| Sampling | 50 ms settling, three echoes at least 65 ms apart |
+
+## Working principle
+
+The estimate is distance = 343 m/s × echo time / 2. A 1 µs increment corresponds to 0.172 mm of range, while a 3° step spans about 52 mm laterally at 1 m. The median rejects one outlier among three valid readings. A separate servo supply limits disturbances on the logic rail.
+
+## Engineering files
 
 [Scanner](Firmware/src/) · [Wiring](Hardware/schematic.svg) · [Parts](Hardware/bom.csv) · [Viewer](Tools/radar.py) · [Build log](Results/build.log)
 
-## How to run
+[Build configuration](Firmware/platformio.ini) · [Host tests](Tests/) · [wiring and test procedure](Hardware/commissioning.md)
 
-Host tests use Python 3.12 and GCC or Zig 0.14.1. Install PlatformIO for the firmware build. The demo regenerates the synthetic example in Results.
+[Reproduction instructions](Docs/reproduce.md) · [Automated checks](.github/workflows/checks.yml)
 
-```powershell
-python -m pip install -r requirements.txt
-python Tools/radar.py --demo
-python Tests/verify.py
-pio run -d Firmware
-```
+## Verification and limitations
 
-For live data, replace `--demo` with your serial port after uploading the firmware.
-
-## Validation status and limitations
-
-Reconstructed design. Host tests cover both sweep directions, median order, echo limits and frame parsing. Servo backlash, beam width and temperature affect accuracy. No physical range measurements are included.
-
-[Automated checks](.github/workflows/checks.yml) · [Tests](Tests/)
+An earlier Arduino prototype was built. The reconstruction compiled for AVR and passed host checks. The plot is synthetic. Beam width, temperature, servo backlash and target tilt limit accuracy.
